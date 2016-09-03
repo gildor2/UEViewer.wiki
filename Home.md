@@ -23,3 +23,9 @@ I didn't write any documentation by myself, but some people did that for you. Yo
 ###PSK and PSA format specification
 - [Original specification by Epic Games](https://udn.epicgames.com/Two/BinaryFormatSpecifications.html)
 - [Very nice specs were prepared by WarrantyVoider](http://me3explorer.wikia.com/wiki/PSK_File_Format)
+
+###Game modding resources
+
+- Blade & Soul modding tool - [UPK Manager](https://github.com/stricq/UPKManager)
+- Mass Effect 3 modding tools - [ME3 Explorer](https://sourceforge.net/projects/me3explorer/)
+- XCOM modding tools - [UPKUtils](https://github.com/wghost/UPKUtils)
