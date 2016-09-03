@@ -10,3 +10,15 @@ Here you may find what's going on right now, and what's planned for the future.
 - [Third-party tutorials](http://www.gildor.org/smf/index.php/topic,1690.0.html)
 
 ###[List of supported games](http://www.gildor.org/projects/umodel/compat)
+
+###Unreal package format documentation
+I didn't write any documentation by myself, but some people did that for you. You may find information there:
+
+##Unreal engine 3
+https://github.com/stricq/UPKManager/blob/master/UPK_Format.pdf
+https://sites.google.com/site/sippeyfunlabs/blade-and-soul-a-unreal-3-based-game-mod-section
+
+
+###PSK and PSA format specification
+- [Original specification by Epic Games](https://udn.epicgames.com/Two/BinaryFormatSpecifications.html)
+- [Very nice specs were prepared by WarrantyVoider](http://me3explorer.wikia.com/wiki/PSK_File_Format)
