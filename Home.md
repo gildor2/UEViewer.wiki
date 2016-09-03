@@ -15,8 +15,9 @@ Here you may find what's going on right now, and what's planned for the future.
 I didn't write any documentation by myself, but some people did that for you. You may find information there:
 
 ##Unreal engine 3
-https://github.com/stricq/UPKManager/blob/master/UPK_Format.pdf
-https://sites.google.com/site/sippeyfunlabs/blade-and-soul-a-unreal-3-based-game-mod-section
+- https://github.com/stricq/UPKManager/blob/master/UPK_Format.pdf
+- https://sites.google.com/site/sippeyfunlabs/blade-and-soul-a-unreal-3-based-game-mod-section
+- [Mass Effect 3 format specification](http://me3explorer.wikia.com/wiki/PCC_File_Format) (suitable for any UE3 game in most parts)
 
 
 ###PSK and PSA format specification
