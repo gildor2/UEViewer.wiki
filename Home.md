@@ -6,7 +6,7 @@ Welcome to the UModel wiki!
 Here you may find what's going on right now, and what's planned for the future.
 
 ###Tutorials
-- [Tutorials prepared by UModel's author](http://www.gildor.org/en/projects/umodel/tutorials)
+- [Tutorials prepared by UModel's author](https://www.youtube.com/playlist?list=PLJROJrENPVvK-V8PCTR9qBmY0Q7v4wCym)
 - [Third-party tutorials](http://www.gildor.org/smf/index.php/topic,1690.0.html)
 
 ###[List of supported games](http://www.gildor.org/projects/umodel/compat)
@@ -26,6 +26,12 @@ I didn't write any documentation by myself, but some people did that for you. Yo
 
 ###Game modding resources
 
+Please note that game modifications are not supported by Gildor and his tools. However, due to huge demand, some links which could be useful, are posted here.
+
 - Blade & Soul modding tool - [UPK Manager](https://github.com/stricq/UPKManager)
 - Mass Effect 3 modding tools - [ME3 Explorer](https://sourceforge.net/projects/me3explorer/)
 - XCOM modding tools - [UPKUtils](https://github.com/wghost/UPKUtils)
+
+Discussion places:
+- [Gildor.org English](http://www.gildor.org/smf/index.php/board,22.0.html)
+- [Gildor.org Russian](http://www.gildor.org/smf/index.php/board,34.0.html)
