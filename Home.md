@@ -1,17 +1,17 @@
 Welcome to the UModel wiki!
 
-##Links:
+## Links:
 
-###[UModel roadmap on Trello](https://trello.com/b/lp1XjYaz/ue-viewer)
+### [UModel roadmap on Trello](https://trello.com/b/lp1XjYaz/ue-viewer)
 Here you may find what's going on right now, and what's planned for the future.
 
-###Tutorials
+### Tutorials
 - [Tutorials prepared by UModel's author](https://www.youtube.com/playlist?list=PLJROJrENPVvK-V8PCTR9qBmY0Q7v4wCym)
 - [Third-party tutorials](http://www.gildor.org/smf/index.php/topic,1690.0.html)
 
-###[List of supported games](http://www.gildor.org/projects/umodel/compat)
+### [List of supported games](http://www.gildor.org/projects/umodel/compat)
 
-###Unreal package format documentation
+### Unreal package format documentation
 I didn't write any documentation by myself, but some people did that for you. You may find information there:
 
 - UE1 file format, the very first research available in Web, [made by Antonio Cordero Balcázar] (https://www.scribd.com/document/54572848/UT-Package-File-Format)
@@ -20,11 +20,11 @@ I didn't write any documentation by myself, but some people did that for you. Yo
 - [Mass Effect 3 format specification](http://me3explorer.wikia.com/wiki/PCC_File_Format) (suitable for any UE3 game in most parts)
 
 
-###PSK and PSA format specification
+### PSK and PSA format specification
 - [Original specification by Epic Games](https://udn.epicgames.com/Two/BinaryFormatSpecifications.html)
 - [Very nice specs were prepared by WarrantyVoider](http://me3explorer.wikia.com/wiki/PSK_File_Format)
 
-###Game modding resources
+### Game modding resources
 
 Please note that game modifications are not supported by Gildor and his tools. However, due to huge demand, some links which could be useful, are posted here.
 
