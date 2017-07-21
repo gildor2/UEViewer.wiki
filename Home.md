@@ -31,6 +31,7 @@ Please note that game modifications are not supported by Gildor and his tools. H
 - Blade & Soul modding tool - [UPK Manager](https://github.com/stricq/UPKManager)
 - Mass Effect 3 modding tools - [ME3 Explorer](https://sourceforge.net/projects/me3explorer/)
 - XCOM modding tools - [UPKUtils](https://github.com/wghost/UPKUtils)
+- Tera Online - [Real-Editor](http://www.gildor.org/smf/index.php/topic,3220.0.html)
 
 Discussion places:
 - [Gildor.org English](http://www.gildor.org/smf/index.php/board,22.0.html)
