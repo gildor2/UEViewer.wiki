@@ -1,5 +1,5 @@
 ## Purpose
-Response files are widely used in command line toolchains. This allows to specify application's command line in a file rather than listing options as command line parameters.
+Response files are widely used in command line toolchains. This allows to specify application's command line in a file rather than listing options as command line parameters. An example from Visual C++ toolchain: [link](https://docs.microsoft.com/en-us/cpp/build/reference/at-specify-a-compiler-response-file?view=vs-2019)
 
 ## Usage
 To use response file, simply use this the following command line format:
