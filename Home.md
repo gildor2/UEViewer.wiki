@@ -1,5 +1,7 @@
 Welcome to the UModel wiki!
 
+## Command line reference: [link](https://github.com/gildor2/UModel/wiki/Command-line-reference)
+
 ## Links:
 
 ### [UModel roadmap on Trello](https://trello.com/b/lp1XjYaz/ue-viewer)
