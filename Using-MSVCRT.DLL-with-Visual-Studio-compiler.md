@@ -9,7 +9,7 @@
     + [Use of predefined FILE streams](#use-of-predefined-file-streams)
     + [printf() function group](#printf---function-group)
     + [Thread-safe statics (C++11)](#thread-safe-statics--c--11-)
-    + [New 'operator delete'](#new--operator-delete-)
+    + [New 'operator delete'](#new-operator-delete)
 - [Files](#files)
 - [How to use](#how-to-use)
 
