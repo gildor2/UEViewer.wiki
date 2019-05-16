@@ -59,7 +59,7 @@ This code adds a function __acrt_iob_func which is called by new CRT, and it red
 
 When you'll add this code, linker will warn you that __acrt_iob_func is defined in header as "dll export", but it is not exported from C code. And after all, this function will appear in exports of your linked executable. To suppress this behavior, your should add some define to compiler options: `_ACRTIMP_ALT`.
 
-### prints function group
+### printf() function group
 UCRT has defined some "common" functions which are called by locally defined printf, sprints, vsprintf etc, so most of those functions will redirect to less number of functions. Those "common" functions are missing in msvcrt.dll, so linkage will fail. To bypass this problem, you should add define `_NO_CRT_STDIO_INLINE` to the compiler's command line.
 
 ### Thread-safe statics (C++11)
@@ -75,6 +75,13 @@ When you have some static variable inside a function, older compiler (2013 and e
 Everything was simple. With new C++ standard, variable initializers should be thread-safe, so compiler added new stuff which you'll immediately notice when linking the application: there will be a few unresolved externals: `__Init_thread_epoch`, `__Init_thread_footer` and `__Init_thread_header`. These functions are used before and after initialization block. If you don't need thread safety for static variables, you may disable this behavior with using solution described in [this article](https://docs.microsoft.com/en-us/cpp/build/reference/zc-threadsafeinit-thread-safe-local-static-initialization?view=vs-2019). In short, you should add option `/Zc:threadSafeInit-` (note the minus sign after text) to the compiler arguments.
 
 If you need thread safety, you should implement mentioned functions yourself. For reference, check UCRT source code, file `crt/src/vcruntime/thread_safe_statics.cpp`.
+
+### New 'operator delete'
+For some reason, most of deletion of objects in VS2019 is performed with a different "operator delete":
+```
+void operator delete(void* ptr, size_t)
+```
+Make sure you define this operator in your source code.
 
 ## Files
 
