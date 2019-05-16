@@ -1,3 +1,18 @@
+## Table of contents
+- [Purpose](#purpose)
+    + [Dynamic CRT vs static CRT](#dynamic-crt-vs-static-crt)
+    + [MSVCRT.dll benefits](#msvcrtdll-benefits)
+- [Difficulties](#difficulties)
+  * [Different DLL in different OS versions](#different-dll-in-different-os-versions)
+  * [STL](#stl)
+  * [Visual Studio 2015 and newer (UCRT)](#visual-studio-2015-and-newer--ucrt-)
+    + [Use of predefined FILE streams](#use-of-predefined-file-streams)
+    + [printf() function group](#printf---function-group)
+    + [Thread-safe statics (C++11)](#thread-safe-statics--c--11-)
+    + [New 'operator delete'](#new--operator-delete-)
+- [Files](#files)
+- [How to use](#how-to-use)
+
 ## Purpose
 
 Visual Studio C/C++ compiler (CL), like probably any other compiler, has C runtime library (CRT) which could be linked into final executable (or DLL) statically or dynamically. Every compiler version has its own DLL with CRT, which is typically placed into Windows system directory. Visual C++ 6.0 had CRT in msvcrt.dll, every newer compiler added some numbers to DLL name.
@@ -19,11 +34,13 @@ Currently msvcrt.dll is considered as a system library not linked with compiler 
 ## Difficulties
 
 ### Different DLL in different OS versions
+TODO
 
 ### STL
 STL has a separate dll (msvcp*.dll) for some non-template things like "std::cerr", iostream etc. There's no "standard STL dll", just C runtime library, so you won't be able to use msvcrt.dll and part of STL in your application. It is possible that there's some #define which allows to ignore STL dll in some way, I just didn't check that since probably year 2009.
 
-### Use of predefined FILE streams
+### Visual Studio 2015 and newer (UCRT)
+#### Use of predefined FILE streams
 In general, everything works, unless you'll try to use stdout/stderr/stdin variables. In UCRT Microsoft changed the way how it works (see UCRT for details, file `ucrt/corecrt_wstdio.h`), C compiler will poll different CRT function to get access to those variables. However it is still possible to use these streams with adding special code to your application. Below is the copy-paste from UModel's CoreWin32.cpp
 ```c
 #if defined(OLDCRT) && (_MSC_VER  >= 1900)
@@ -59,10 +76,10 @@ This code adds a function __acrt_iob_func which is called by new CRT, and it red
 
 When you'll add this code, linker will warn you that __acrt_iob_func is defined in header as "dll export", but it is not exported from C code. And after all, this function will appear in exports of your linked executable. To suppress this behavior, your should add some define to compiler options: `_ACRTIMP_ALT`.
 
-### printf() function group
+#### printf() function group
 UCRT has defined some "common" functions which are called by locally defined printf, sprints, vsprintf etc, so most of those functions will redirect to less number of functions. Those "common" functions are missing in msvcrt.dll, so linkage will fail. To bypass this problem, you should add define `_NO_CRT_STDIO_INLINE` to the compiler's command line.
 
-### Thread-safe statics (C++11)
+#### Thread-safe statics (C++11)
 When you have some static variable inside a function, older compiler (2013 and earlier) used code like listed below for initialization:
 ```C
 	if (!init_guard)
@@ -76,7 +93,7 @@ Everything was simple. With new C++ standard, variable initializers should be th
 
 If you need thread safety, you should implement mentioned functions yourself. For reference, check UCRT source code, file `crt/src/vcruntime/thread_safe_statics.cpp`.
 
-### New 'operator delete'
+#### New 'operator delete'
 For some reason, most of deletion of objects in VS2019 is performed with a different "operator delete":
 ```
 void operator delete(void* ptr, size_t)
@@ -91,9 +108,3 @@ Check [this page](https://github.com/gildor2/UModel/releases), look for "MSVCRT.
 
 - CL options: `-nodefaultlib:libcmt.lib -nodefaultlib:msvcprt.lib -manifest:no`
 - `todo` list and explain options from common.project
-
-## Visual Studio 2015 or newer
-
-- `todo` void operator delete(void* ptr, size_t)
-- `todo` missing __imp____acrt_iob_func
-- `todo` __Init_thread_epoch/header/footer
