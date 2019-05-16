@@ -24,7 +24,7 @@ Currently msvcrt.dll is considered as a system library not linked with compiler 
 STL has a separate dll (msvcp*.dll) for some non-template things like "std::cerr", iostream etc. There's no "standard STL dll", just C runtime library, so you won't be able to use msvcrt.dll and part of STL in your application. It is possible that there's some #define which allows to ignore STL dll in some way, I just didn't check that since probably year 2009.
 
 ### Use of predefined FILE streams
-In general, everything works, unless you'll try to use stdout/stderr/stdin variables. In UCRT Microsoft changed the way how it works, C compiler will poll different CRT function to get access to those variables. However it is still possible to use these streams with adding special code to your application. Below is the copy-paste from UModel's CoreWin32.cpp
+In general, everything works, unless you'll try to use stdout/stderr/stdin variables. In UCRT Microsoft changed the way how it works (see UCRT for details, file `ucrt/corecrt_wstdio.h`), C compiler will poll different CRT function to get access to those variables. However it is still possible to use these streams with adding special code to your application. Below is the copy-paste from UModel's CoreWin32.cpp
 ```c
 #if defined(OLDCRT) && (_MSC_VER  >= 1900)
 
@@ -58,6 +58,23 @@ extern "C" FILE* __cdecl __acrt_iob_func(unsigned Index)
 This code adds a function __acrt_iob_func which is called by new CRT, and it redirects call to a __iob_func from msvcrt.dll. There's different layout of FILE structure, so code makes some size adjustments to make things correct.
 
 When you'll add this code, linker will warn you that __acrt_iob_func is defined in header as "dll export", but it is not exported from C code. And after all, this function will appear in exports of your linked executable. To suppress this behavior, your should add some define to compiler options: `_ACRTIMP_ALT`.
+
+### prints function group
+UCRT has defined some "common" functions which are called by locally defined printf, sprints, vsprintf etc, so most of those functions will redirect to less number of functions. Those "common" functions are missing in msvcrt.dll, so linkage will fail. To bypass this problem, you should add define `_NO_CRT_STDIO_INLINE` to the compiler's command line.
+
+### Thread-safe statics (C++11)
+When you have some static variable inside a function, older compiler (2013 and earlier) used code like listed below for initialization:
+```C
+	if (!init_guard)
+	{
+		init_guard = 1;
+		Call_variable_constructor();
+		atexit(Variable_destructor);
+	}
+```
+Everything was simple. With new C++ standard, variable initializers should be thread-safe, so compiler added new stuff which you'll immediately notice when linking the application: there will be a few unresolved externals: `__Init_thread_epoch`, `__Init_thread_footer` and `__Init_thread_header`. These functions are used before and after initialization block. If you don't need thread safety for static variables, you may disable this behavior with using solution described in [this article](https://docs.microsoft.com/en-us/cpp/build/reference/zc-threadsafeinit-thread-safe-local-static-initialization?view=vs-2019). In short, you should add option `/Zc:threadSafeInit-` (note the minus sign after text) to the compiler arguments.
+
+If you need thread safety, you should implement mentioned functions yourself. For reference, check UCRT source code, file `crt/src/vcruntime/thread_safe_statics.cpp`.
 
 ## Files
 
