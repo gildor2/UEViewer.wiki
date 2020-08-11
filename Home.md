@@ -34,6 +34,7 @@ Please note that game modifications are not supported by Gildor and his tools. H
 - Mass Effect 3 modding tools - [ME3 Explorer](https://sourceforge.net/projects/me3explorer/)
 - XCOM modding tools - [UPKUtils](https://github.com/wghost/UPKUtils)
 - Tera Online - [Real-Editor](http://www.gildor.org/smf/index.php/topic,3220.0.html)
+- [Spyro Reignited Trilogy (PC, UE4)](https://franklygd.github.io/Spyro-Reignited-Trilogy-Asset-Replacement/)
 
 Discussion places:
 - [Gildor.org English](http://www.gildor.org/smf/index.php/board,22.0.html)
